@@ -20,6 +20,7 @@ import { uploadProductImage } from '@/lib/productImages';
 import { assetUrl } from '@/lib/api';
 import { getAvailableUnits, findUnit, servingUnitName } from '@core/units';
 import BarcodeScanner from './BarcodeScanner';
+import { useBackClose } from '@/lib/backStack';
 
 interface Props {
   product: Product | null; // null = new
@@ -56,6 +57,7 @@ function canonicalUnitLabel(unit: string): string {
 }
 
 export default function ProductFormModal({ product, onClose, onSaved, prelinkIngredientName, autoScan }: Props) {
+  useBackClose(onClose);
   const [name, setName] = useState(product?.name ?? '');
   const [brand, setBrand] = useState(product?.brand ?? '');
   const [ean, setEan] = useState(product?.ean ?? '');

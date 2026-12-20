@@ -14,6 +14,7 @@ import type {
 import { RecipeCookBar } from '@dashboard/cooking';
 import { appCreatePlan } from '@/lib/dashboardData';
 import { useCookTimers } from '@/components/recipe/CookingTimers';
+import { useBackClose } from '@/lib/backStack';
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -180,6 +181,7 @@ function CookingContent({ recipe }: { recipe: Recipe }) {
     () => typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0)
   );
   const [groupPickerOpen, setGroupPickerOpen] = useState(false);
+  useBackClose(() => setGroupPickerOpen(false), groupPickerOpen);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiping = useRef(false);
 

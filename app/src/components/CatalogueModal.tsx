@@ -11,6 +11,7 @@ import {
 } from '@/lib/localData';
 import { getIngredientDefault, setIngredientDefault } from '@core/ingredientDefaults';
 import ProductFormModal from '@/components/ProductFormModal';
+import { useBackClose } from '@/lib/backStack';
 
 /**
  * Nährwerte & Umrechnung editor for a catalogue ingredient — mirrors the
@@ -37,6 +38,7 @@ const numOrUndef = (s: string): number | undefined => {
 };
 
 export default function CatalogueModal({ name, onClose, onSaved }: { name: string; onClose: () => void; onSaved: () => void }) {
+  useBackClose(onClose);
   const [ingId, setIngId] = useState<string | null>(null);
   const [nutrition, setNutrition] = useState<Record<string, string>>({});
   const [density, setDensity] = useState('');

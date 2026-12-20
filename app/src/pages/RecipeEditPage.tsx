@@ -19,6 +19,7 @@ import { getAvailableUnits } from '@core/units';
 import { NUTRITION_FIELDS } from '@core/nutrition';
 import RecipeImageGallery from '@/components/recipe/details/RecipeImageGallery';
 import { useLowBandwidth } from '@/components/settings/HeaderModals';
+import { useBackClose } from '@/lib/backStack';
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
 const num = (s: string) => {
@@ -1236,6 +1237,7 @@ function ManualLinkModal({
   onClose: () => void;
   onSave: (linked: LinkedIngredient[]) => void;
 }) {
+  useBackClose(onClose);
   // Intermediate ingredients defined in this and previous steps.
   const flatSteps = groups.flatMap((g) => g.steps);
   const stepIdx = flatSteps.findIndex((s) => s.id === currentStepId);
@@ -1297,6 +1299,7 @@ function ManualLinkModal({
 
 /** VariantModal port: name the new variant, then the edited form is saved as it. */
 function VariantModal({ onClose, onCreate }: { onClose: () => void; onCreate: (name: string) => Promise<boolean> }) {
+  useBackClose(onClose);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const confirm = async () => {

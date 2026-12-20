@@ -33,6 +33,7 @@ import { unitOptions, formatQuantityForDisplay, amountText } from '@/lib/unitDis
 import ShoppingListMarketPanel from '@/components/ShoppingListMarketPanel';
 import { PurchaseSuggestionBanner } from '@dashboard/cooking';
 import { ViewNotesModal, AddNoteModal, hasNote } from '@/components/shopping_list/NoteModals';
+import { useBackClose } from '@/lib/backStack';
 
 const PERMANENT_LIST_IDS = ['permanent-shopping-list', 'global-template-shopping-list'];
 
@@ -910,6 +911,7 @@ function ItemGroupRow({
 /* ---------------------------------------------------------- small modals */
 
 function SimpleModal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  useBackClose(onClose);
   return (
     <div className="modal">
       <div className="modal-overlay" onClick={onClose} />
@@ -995,6 +997,7 @@ function AlternativeMenu({
   onClose: () => void;
   onPick: (optionId: string) => void;
 }) {
+  useBackClose(onClose);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -1215,6 +1218,7 @@ function SuggestGroupingModal({
   onClose: () => void;
   onApply: (groups: ShoppingListItem[][]) => void;
 }) {
+  useBackClose(onClose);
   const suggestions = useMemo(() => suggestGroups(items), [items]);
   const [accepted, setAccepted] = useState<Set<string>>(() => new Set(suggestions.map((s) => s.id)));
 

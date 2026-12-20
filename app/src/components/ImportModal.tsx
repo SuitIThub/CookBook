@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { importFromUrl, importFromText, importFromReel, isReelUrl } from '@/lib/recipeImport';
+import { useBackClose } from '@/lib/backStack';
 
 interface Props {
   onClose: () => void;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default function ImportModal({ onClose, onImported, initialUrl }: Props) {
+  useBackClose(onClose);
   const [mode, setMode] = useState<'url' | 'text'>('url');
   const [url, setUrl] = useState(initialUrl ?? '');
   const [text, setText] = useState('');

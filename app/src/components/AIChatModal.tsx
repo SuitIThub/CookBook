@@ -25,6 +25,7 @@ import {
   type ChatUsage
 } from '@/lib/aiChat';
 import AddToShoppingListModal from '@/components/AddToShoppingListModal';
+import { useBackClose } from '@/lib/backStack';
 
 export interface ReferencedRecipe {
   id: string;
@@ -166,6 +167,7 @@ const BOOK = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v1
 /* ---------------------------------------------------------------- modal */
 
 export default function AIChatModal({ referencedRecipes, onClose }: { referencedRecipes: ReferencedRecipe[]; onClose: () => void }) {
+  useBackClose(onClose);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [refs, setRefs] = useState<ReferencedRecipe[]>(referencedRecipes);
@@ -902,6 +904,7 @@ function makeTab(provider: 'ollama' | 'openrouter', model: string): Tab {
 }
 
 function ReferencePicker({ recipes, exclude, onClose, onAdd }: { recipes: Recipe[]; exclude: Set<string>; onClose: () => void; onAdd: (r: ReferencedRecipe[]) => void }) {
+  useBackClose(onClose);
   const [sel, setSel] = useState<Set<string>>(new Set());
   const list = recipes.filter((r) => !exclude.has(r.id));
   return (

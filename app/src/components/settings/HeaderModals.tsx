@@ -9,6 +9,7 @@ import { getAlias, getToken, TOKEN_KEY, getAiSettings, saveAiSettings, type AiPr
 import { resolveTasks, TASK_DEFAULTS, type TaskModel, type VisionMode } from '@core/aiTasks';
 import ModelPicker from './ModelPicker';
 import { setAlias, onAliasSettingsChanged } from '@/lib/aliasSync';
+import { useBackClose } from '@/lib/backStack';
 
 /* ------------------------------------------------------- Datenspar-Modus */
 
@@ -67,6 +68,7 @@ export function LowBandwidthToggle({ mobile = false }: { mobile?: boolean }) {
 /* --------------------------------------------------------- Alias modal */
 
 export function AliasSettingsModal({ onClose }: { onClose: () => void }) {
+  useBackClose(onClose);
   const [alias, setAliasInput] = useState(getAlias());
   const [token, setToken] = useState(getToken());
   const [current, setCurrent] = useState(getAlias());
@@ -199,6 +201,7 @@ function formatReset(iso?: string, seconds?: number): string {
 }
 
 export function AISettingsModal({ onClose }: { onClose: () => void }) {
+  useBackClose(onClose);
   const initial = getAiSettings();
   const [provider, setProvider] = useState<AiProvider>(initial.provider);
   const [apiKey, setApiKey] = useState(initial.openRouterApiKey);

@@ -7,6 +7,7 @@ import {
   unifyLocalIngredients
 } from '@/lib/localData';
 import CatalogueModal from '@/components/CatalogueModal';
+import { useBackClose } from '@/lib/backStack';
 
 interface Row {
   name: string;
@@ -177,6 +178,7 @@ function RowBtn({ color, onClick, title, label, path }: { color: string; onClick
 /* ---------------------------------------------------------------- modals */
 
 function ModalShell({ title, onClose, children, maxW = 'max-w-md' }: { title: string; onClose: () => void; children: React.ReactNode; maxW?: string }) {
+  useBackClose(onClose);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4" onClick={onClose}>
       <div className={`w-full ${maxW} rounded-lg bg-white p-6 shadow-2xl dark:bg-gray-800`} onClick={(e) => e.stopPropagation()}>

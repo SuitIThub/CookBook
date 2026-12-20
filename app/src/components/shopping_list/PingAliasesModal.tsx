@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { fetchPingTargets, pingShoppingList, type PingTarget } from '@/lib/push';
 import { ApiError } from '@/lib/api';
+import { useBackClose } from '@/lib/backStack';
 
 /** Website PingAliasesModal: notify other aliases (their app) about this shopping list. */
 export default function PingAliasesModal({ listId, onClose }: { listId: string; onClose: () => void }) {
+  useBackClose(onClose);
   const [targets, setTargets] = useState<PingTarget[] | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [message, setMessage] = useState('');

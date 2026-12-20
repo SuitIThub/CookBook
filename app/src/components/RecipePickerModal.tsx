@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { Recipe } from '@/types';
 import { localRecipes } from '@/lib/localData';
 import { assetUrl } from '@/lib/api';
+import { useBackClose } from '@/lib/backStack';
 
 /**
  * Recipe picker for adding recipes to a shopping list — mirrors the website's
@@ -19,6 +20,7 @@ export default function RecipePickerModal({
   onClose: () => void;
   onPick: (recipes: Recipe[]) => Promise<void> | void;
 }) {
+  useBackClose(onClose);
   const { data } = useQuery({ queryKey: ['recipes'], queryFn: localRecipes });
   const [q, setQ] = useState('');
   const [sel, setSel] = useState<Set<string>>(new Set());

@@ -34,6 +34,7 @@ import { searchProducts as offSearch, lookupProductByEan } from '../lib/products
 import * as tracker from '../lib/tracker';
 import type { DiaryEntryDetail, RecipeSuggestion } from '../lib/tracker';
 import BarcodeScanner from '../components/BarcodeScanner';
+import { useBackClose } from '@/lib/backStack';
 
 // ============================================================ date helpers ===
 function startOfLocalDay(d: Date): Date {
@@ -880,6 +881,7 @@ interface CompositionModalState {
 }
 
 function CompositionModal({ state, requestScan, onClose, onApplied }: { state: CompositionModalState; requestScan: (onEan: (ean: string) => void) => void; onClose: () => void; onApplied: (updated: DiaryEntryDetail) => void }) {
+  useBackClose(onClose);
   const [picked, setPicked] = useState<Pick | null>(null);
   const [grams, setGrams] = useState<number | undefined>(undefined);
   const [busy, setBusy] = useState(false);

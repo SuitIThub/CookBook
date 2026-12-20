@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Recipe, RecipeImage } from '@/types';
 import { assetUrl } from '@/lib/api';
 import { uploadRecipeImage, deleteRecipeImage } from '@/lib/recipeImages';
+import { useBackClose } from '@/lib/backStack';
 
 export default function RecipeImageGallery({
   recipe,
@@ -108,6 +109,7 @@ export default function RecipeImageGallery({
 }
 
 function Lightbox({ images, index, onIndex, onClose }: { images: RecipeImage[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
+  useBackClose(onClose);
   const prev = () => onIndex((index - 1 + images.length) % images.length);
   const next = () => onIndex((index + 1) % images.length);
   useEffect(() => {
@@ -163,6 +165,7 @@ function isValidImageUrl(url: string): boolean {
 }
 
 function ImageUploadModal({ onClose, onFile, onUrl }: { onClose: () => void; onFile: (f: File) => Promise<void>; onUrl: (u: string) => Promise<void> }) {
+  useBackClose(onClose);
   const [tab, setTab] = useState<'file' | 'url'>('file');
   const [file, setFile] = useState<File | null>(null);
   const [url, setUrl] = useState('');

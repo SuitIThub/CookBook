@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { startAutoSync } from './lib/syncRunner';
@@ -31,6 +31,7 @@ import ShoppingListEditPage from './pages/ShoppingListEditPage';
 import TrackerPage from './pages/TrackerPage';
 import DashboardPage from './pages/DashboardPage';
 import { CookingTimersProvider } from './components/recipe/CookingTimers';
+import { installBackButton, useBackClose } from '@/lib/backStack';
 
 const NAV: { to: string; label: string }[] = [
   { to: '/dashboard', label: 'Dashboard' },
@@ -73,6 +74,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) => 'nav-link' + (isAc
 
 function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  useBackClose(() => setMenuOpen(false), menuOpen);
   return (
     <header className="nav-header">
       <nav className="container">
@@ -152,6 +154,7 @@ function GlobalModals() {
   const [update, setUpdate] = useState<AvailableUpdate | null>(null);
   const [ping, setPing] = useState<PushNotificationSchema | null>(null);
   const navigate = useNavigate();
+  useBackClose(() => setPing(null), ping !== null);
   // A ping arriving while the app is open (Android shows nothing by itself).
   useEffect(() => {
     const onPing = (e: Event) => setPing((e as CustomEvent<PushNotificationSchema>).detail);
@@ -219,6 +222,19 @@ export default function App() {
   useEffect(() => installShareTarget((to) => navigate(to)), [navigate]);
   // Pings (push): register this device for the alias; a tapped ping opens its list.
   useEffect(() => installPush((to) => navigate(to)), [navigate]);
+  // Android back button: close overlay → history back → start page → exit.
+  const navRef = useRef(navigate);
+  navRef.current = navigate;
+  const pathRef = useRef(location.pathname);
+  pathRef.current = location.pathname;
+  useEffect(
+    () =>
+      installBackButton(
+        (to, opts) => (typeof to === 'number' ? navRef.current(to) : navRef.current(to, opts)),
+        () => pathRef.current
+      ),
+    []
+  );
 
   useEffect(
     // Sync on start, on focus/foreground, when back online, periodically and

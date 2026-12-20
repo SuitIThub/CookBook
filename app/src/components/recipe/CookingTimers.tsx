@@ -11,6 +11,7 @@ import {
 import { useLocation } from 'react-router-dom';
 import { getLayoutMode } from '@core/layoutMode';
 import { dismissNativeAlarm, ensureTimerNotifications, nativeTimers, syncNativeTimers } from '@/lib/nativeTimers';
+import { useBackClose } from '@/lib/backStack';
 
 /**
  * A React port of the website's MultiTimerManager, reproducing the visible
@@ -439,6 +440,7 @@ export function CookingTimersProvider({ children }: { children: ReactNode }) {
 }
 
 function AddTimerModal({ onClose, onAdd }: { onClose: () => void; onAdd: (label: string, seconds: number) => void }) {
+  useBackClose(onClose);
   const [title, setTitle] = useState('Timer');
   const [minutes, setMinutes] = useState(5);
   const [seconds, setSeconds] = useState(0);

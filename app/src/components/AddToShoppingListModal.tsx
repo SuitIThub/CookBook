@@ -10,6 +10,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { ShoppingList } from '@/types';
 import { localShoppingLists, createLocalShoppingList, addRecipesToLocalShoppingList, setLocalRecipeServings } from '@/lib/localData';
 import { runSync } from '@/lib/syncRunner';
+import { useBackClose } from '@/lib/backStack';
 
 export default function AddToShoppingListModal({
   recipeIds,
@@ -20,6 +21,7 @@ export default function AddToShoppingListModal({
   recipeServingsById?: Record<string, number>;
   onClose: () => void;
 }) {
+  useBackClose(onClose);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [lists, setLists] = useState<ShoppingList[] | null>(null);

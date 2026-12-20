@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ShoppingListItem } from '@/types';
 import { apiBase, apiGet } from '@/lib/api';
 import { loadTinymce, tinymceSkin } from '@/lib/tinymce';
+import { useBackClose } from '@/lib/backStack';
 
 const MAX_NOTE_IMAGE_BYTES = 2 * 1024 * 1024;
 const MAX_NOTE_BYTES = 2 * 1024 * 1024;
@@ -40,6 +41,7 @@ export const hasNote = (i: ShoppingListItem) => !!i.noteRef || (!!i.note && i.no
 /* ------------------------------------------------------------- View notes */
 
 export function ViewNotesModal({ listId, items, onClose }: { listId: string; items: ShoppingListItem[]; onClose: () => void }) {
+  useBackClose(onClose);
   const [notes, setNotes] = useState<Record<string, string | null | { error: string }>>({});
   useEffect(() => {
     let cancelled = false;
@@ -108,6 +110,7 @@ export function AddNoteModal({
   /** Persist the note (undefined = remove) for one item. */
   onSave: (itemId: string, note: string | undefined) => Promise<void>;
 }) {
+  useBackClose(onClose);
   const [selectedId, setSelectedId] = useState(items[0]?.id);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -301,6 +304,7 @@ interface GalleryData {
 }
 
 export function ImageGalleryModal({ onClose, onSelect }: { onClose: () => void; onSelect: (url: string) => void }) {
+  useBackClose(onClose);
   const [data, setData] = useState<GalleryData | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {

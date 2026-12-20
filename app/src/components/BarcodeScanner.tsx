@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { createConfirmer as confirmer, isValidGtin } from '@core/gtin';
+import { useBackClose } from '@/lib/backStack';
 
 interface Props {
   onDetected: (ean: string) => void;
@@ -20,6 +21,7 @@ const REPEAT_MS = 4000;
  * product barcodes with a valid check digit that were read repeatedly.
  */
 export default function BarcodeScanner({ onDetected, onClose, continuous = false }: Props) {
+  useBackClose(onClose);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<'starting' | 'scanning' | 'unsupported' | 'error'>('starting');
   const [message, setMessage] = useState('');

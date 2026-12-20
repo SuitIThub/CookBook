@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Supermarket } from '@shared/tracker';
 import { localSupermarkets, saveLocalSupermarket, deleteLocalSupermarket } from '@/lib/localData';
+import { useBackClose } from '@/lib/backStack';
 
 interface Props {
   onClose: () => void;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export default function SupermarketsModal({ onClose, onChanged }: Props) {
+  useBackClose(onClose);
   const [markets, setMarkets] = useState<Supermarket[]>([]);
   const [newName, setNewName] = useState('');
   const [busy, setBusy] = useState(false);

@@ -8,6 +8,7 @@ import {
   skipVersion,
   type AvailableUpdate
 } from '@/lib/appUpdate';
+import { useBackClose } from '@/lib/backStack';
 
 /** "Neue Version verfügbar" — offers download + install of a GitHub release APK. */
 export default function UpdateDialog({ update, onClose }: { update: AvailableUpdate; onClose: () => void }) {
@@ -39,6 +40,7 @@ export default function UpdateDialog({ update, onClose }: { update: AvailableUpd
   };
   const sizeMb = update.sizeBytes ? `${(update.sizeBytes / 1024 / 1024).toFixed(1)} MB` : '';
   const busy = phase === 'downloading';
+  useBackClose(() => !busy && later());
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4" onClick={(e) => e.target === e.currentTarget && !busy && later()} aria-modal="true">

@@ -11,6 +11,7 @@ import {
   type ModelTask,
   type SortMode
 } from '@core/modelPicker';
+import { useBackClose } from '@/lib/backStack';
 
 /** Website modelPicker.ts: searchable model list with favorites and per-task recommendations. */
 interface Props {
@@ -46,6 +47,7 @@ const toneCls = {
 
 export default function ModelPicker({ provider, apiKey = '', task, value, onChange, inheritLabel, id }: Props) {
   const [open, setOpen] = useState(false);
+  useBackClose(() => setOpen(false), open);
   const [models, setModels] = useState<CatalogModel[] | null>(null);
   const [freeOnly, setFreeOnly] = useState(false);
   const [error, setError] = useState('');

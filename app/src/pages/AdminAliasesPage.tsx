@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiDelete, apiGet, apiPost } from '@/lib/api';
+import { useBackClose } from '@/lib/backStack';
 
 /** Website /admin/aliasse: create aliases, rotate their tokens, delete them (needs the server's ADMIN_TOKEN). */
 interface AliasInfo {
@@ -28,6 +29,7 @@ export default function AdminAliasesPage() {
   const [issued, setIssued] = useState<{ alias: string; token: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  useBackClose(() => setDeleting(null), deleting !== null);
   const [purge, setPurge] = useState(false);
 
   const headers = () => ({ 'X-Admin-Token': readToken() });

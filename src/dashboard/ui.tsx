@@ -1,6 +1,7 @@
 /** Small shared UI pieces for the dashboard (website + app). */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useDashboardData } from './data';
+import { useBackClose } from './backStack';
 
 /**
  * Load data for a widget; reloads on `deps` change, when synced data changed
@@ -83,6 +84,7 @@ export function RecipeThumb({ src, title, className = 'h-12 w-12' }: { src?: str
 }
 
 export function Modal({ title, onClose, children, footer, wide }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
+  useBackClose(onClose);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
